@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             xmlns:moodle="clr-namespace:HuflitNexus.Desktop.Domain.Models.Moodle"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.HomeView"
+             x:DataType="vm:HomeViewModel"
+             x:Name="RootControl">
+
+    <UserControl.Styles>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+        
+        <Style Selector="Border.CourseCard">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2"/>
+                    <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+            <Setter Property="RenderTransform" Value="scale(1.0)"/>
+        </Style>
+
+        <Style Selector="Border.CourseCard:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.02)"/>
+            <Setter Property="BoxShadow" Value="0 10 20 0 #20000000"/>
+        </Style>
+    </UserControl.Styles>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="30" Margin="40">
+            <StackPanel Spacing="20">
+                <TextBlock Text="Recently Accessed Course" FontSize="24" FontWeight="Heavy" Foreground="{DynamicResource PrimaryBrand}"/>
+                
+                <ItemsControl ItemsSource="{Binding RecentCourses}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center"/> 
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="moodle:MoodleCourse">
+                            <Button Command="{Binding #RootControl.((vm:HomeViewModel)DataContext).OpenCourseCommand}"
+                                    CommandParameter="{Binding}"
+                                    Background="Transparent" BorderThickness="0" Padding="0" Margin="0" Cursor="Hand">
+                                
+                                <Border Classes="CourseCard" 
+                                        Width="440" Height="400"
+                                        Background="{DynamicResource SidebarBackground}" 
+                                        CornerRadius="20" Padding="0" 
+                                        ClipToBounds="False"
+                                        BoxShadow="{DynamicResource CardShadow}"
+                                        Margin="25">
+                    
+                                    <Grid RowDefinitions="250, *">
+                                        <Border Grid.Row="0" CornerRadius="20,20,0,0" ClipToBounds="True">
+                                            <Image Source="{Binding CourseBitmap}" Stretch="UniformToFill"/>
+                                        </Border>
+                        
+                                        <Grid Grid.Row="1" Margin="25">
+                                            <StackPanel Spacing="5" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding ShortName}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                                <TextBlock Text="{Binding FullName}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" 
+                                                           TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

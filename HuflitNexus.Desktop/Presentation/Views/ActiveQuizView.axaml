@@ -1,0 +1,29 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             xmlns:conv="using:HuflitNexus.Desktop.Presentation.Converters"
+             xmlns:moodle="clr-namespace:HuflitNexus.Desktop.Domain.Models.Moodle"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.ActiveQuizView"
+             x:DataType="vm:ActiveQuizViewModel">
+
+    <Grid RowDefinitions="Auto, *, Auto" ClipToBounds="False">
+        <Border Grid.Row="0" Background="{DynamicResource SidebarBackground}" Padding="40,20" BoxShadow="{DynamicResource CardShadow}">
+            <TextBlock Text="{Binding QuizName}" FontSize="24" FontWeight="Heavy" Foreground="{DynamicResource TextPrimary}"/>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Margin="40" ClipToBounds="False">
+            <ItemsControl ItemsSource="{Binding Questions}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{DynamicResource SidebarBackground}" CornerRadius="12" Padding="30" Margin="0,0,0,30" ClipToBounds="False">
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource DividerColor}" BorderThickness="0,1,0,0" Padding="40,20" ClipToBounds="False">
+            <Button Content="Next Page →" Classes="PrimaryButton" HorizontalAlignment="Right" IsEnabled="{Binding CanGoNext}"/>
+        </Border>
+    </Grid>
+</UserControl>

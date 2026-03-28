@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="600"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.UserProfileView"
+             x:DataType="vm:UserProfileViewModel">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="30" Margin="40">
+            <TextBlock Text="User Profile" FontSize="28" FontWeight="Heavy" Foreground="{DynamicResource PrimaryBrand}"/>
+
+            <!-- Main Identity Card -->
+            <Border Background="{DynamicResource SidebarBackground}" CornerRadius="16" Padding="40" BoxShadow="{DynamicResource CardShadow}">
+                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="30">
+                    <Border Grid.Column="0" Width="140" Height="140" CornerRadius="70" ClipToBounds="True" VerticalAlignment="Top" BorderBrush="{DynamicResource DividerColor}" BorderThickness="2">
+                        <Image Source="{Binding ProfileBitmap}" Stretch="UniformToFill"/>
+                    </Border>
+
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="15">
+                        <TextBlock Text="{Binding UserFullName}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                        
+                        <StackPanel Orientation="Horizontal" Spacing="30">
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="Email Address" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="{Binding UserEmail}" FontSize="16" Foreground="{DynamicResource TextSecondary}"/>
+                            </StackPanel>
+                            
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="User ID" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="{Binding UserId}" FontSize="16" Foreground="{DynamicResource TextSecondary}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="30">
+                <!-- Platform Information -->
+                <Border Grid.Column="0" Background="{DynamicResource SidebarBackground}" CornerRadius="16" Padding="30" BoxShadow="{DynamicResource CardShadow}">
+                    <StackPanel Spacing="20">
+                        <TextBlock Text="Platform Information" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrand}"/>
+                        <Border Height="1" Background="{DynamicResource DividerColor}"/>
+                        
+                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto, Auto" RowSpacing="15" ColumnSpacing="15">
+                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="5">
+                                <TextBlock Text="Site Name" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="{Binding SiteName}" FontSize="14" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="5">
+                                <TextBlock Text="Moodle Version" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="{Binding MoodleRelease}" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="2" Grid.Column="0" Spacing="5">
+                                <TextBlock Text="Language" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="{Binding Language}" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="5">
+                                <TextBlock Text="Active Theme" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="{Binding Theme}" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            
+                            <StackPanel Grid.Row="1" Grid.Column="1" Spacing="5">
+                                <TextBlock Text="Site Admin" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="{Binding IsSiteAdmin}" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Account Statistics -->
+                <Border Grid.Column="1" Background="{DynamicResource SidebarBackground}" CornerRadius="16" Padding="30" BoxShadow="{DynamicResource CardShadow}">
+                    <StackPanel Spacing="20">
+                        <TextBlock Text="Account Statistics" FontSize="20" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrand}"/>
+                        <Border Height="1" Background="{DynamicResource DividerColor}"/>
+                        
+                        <Grid ColumnDefinitions="*, *" RowDefinitions="Auto, Auto" RowSpacing="15" ColumnSpacing="15">
+                            <StackPanel Grid.Row="0" Grid.Column="0" Spacing="5">
+                                <TextBlock Text="Storage Quota" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="{Binding UserQuota}" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="0" Grid.Column="1" Spacing="5">
+                                <TextBlock Text="Max Upload Size" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="{Binding MaxUploadSize}" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Row="1" Grid.Column="0" Spacing="5">
+                                <TextBlock Text="Active Sessions" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="{Binding SessionCount}" FontSize="14" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

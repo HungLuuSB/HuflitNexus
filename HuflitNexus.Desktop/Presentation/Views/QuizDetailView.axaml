@@ -1,0 +1,91 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             xmlns:conv="using:HuflitNexus.Desktop.Presentation.Converters"
+             xmlns:moodle="using:HuflitNexus.Desktop.Domain.Models.Moodle"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.QuizDetailView"
+             x:DataType="vm:QuizDetailViewModel">
+
+    <UserControl.Resources>
+        <conv:HtmlSanitizerConverter x:Key="HtmlSanitizer"/>
+    </UserControl.Resources>
+    
+    <Grid RowDefinitions="Auto, *" ClipToBounds="False">
+        <Border Grid.Row="0" Background="{DynamicResource SidebarBackground}" Padding="40" BoxShadow="{DynamicResource CardShadow}">
+            <StackPanel Spacing="10">
+                <Button Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoBack}"
+                        Content="← Back to Modules" 
+                        Classes="LinkButton" 
+                        Margin="0,0,0,10"/>
+                
+                <TextBlock Text="QUIZ" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                <TextBlock Text="{Binding Quiz.Name}" FontSize="32" FontWeight="Heavy" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Margin="40" Offset="{Binding ScrollPosition, Mode=TwoWay}" ClipToBounds="False">
+            <StackPanel Spacing="30" ClipToBounds="False">
+                
+                <Border Background="{DynamicResource SidebarBackground}" CornerRadius="12" Padding="30"
+                        IsVisible="{Binding Quiz.Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                        BoxShadow="{DynamicResource CardShadow}">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="Instructions" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrand}"/>
+                        <Separator Background="{DynamicResource DividerColor}"/>
+                        <TextBlock Text="{Binding Quiz.Description, Converter={StaticResource HtmlSanitizer}}" 
+                                   Foreground="{DynamicResource TextPrimary}" 
+                                   TextWrapping="Wrap" LineHeight="22"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{DynamicResource SidebarBackground}" CornerRadius="12" Padding="30"
+                        IsVisible="{Binding PastAttempts.Count}"
+                        BoxShadow="{DynamicResource CardShadow}">
+                    <StackPanel Spacing="15">
+                        <TextBlock Text="Previous Attempts" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrand}"/>
+                        <Separator Background="{DynamicResource DividerColor}"/>
+                        
+                        <ItemsControl ItemsSource="{Binding PastAttempts}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="moodle:QuizAttempt">
+                                    <Grid ColumnDefinitions="Auto, *, Auto" Margin="0,10">
+                                        <TextBlock Grid.Column="0" Text="{Binding AttemptNumber, StringFormat='Attempt {0}'}" 
+                                                   FontWeight="SemiBold" Width="120" Foreground="{DynamicResource TextPrimary}"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding State}" 
+                                                   Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Column="2" Text="{Binding SumGrades, StringFormat='Grade: {0:F2}'}" 
+                                                   FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Background="{DynamicResource AppBackground}" 
+                        CornerRadius="12" Padding="30" 
+                        BorderBrush="{DynamicResource PrimaryAccent}" BorderThickness="1"
+                        ClipToBounds="False"> 
+                    <StackPanel Spacing="20" ClipToBounds="False">
+                        
+                        <TextBlock Text="{Binding StatusMessage}" Foreground="Red" FontWeight="SemiBold" 
+                                   IsVisible="{Binding StatusMessage, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                                   TextWrapping="Wrap"/>
+
+                        <StackPanel Spacing="10" IsVisible="{Binding IsPasswordRequired}">
+                            <TextBlock Text="Quiz Password Required:" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBox Text="{Binding QuizPassword, Mode=TwoWay}" PasswordChar="•" MaxWidth="300" HorizontalAlignment="Left"/>
+                        </StackPanel>
+
+                        <Button Content="{Binding ActionText}" 
+                                Command="{Binding StartAttemptAsync}"
+                                IsEnabled="{Binding CanStartQuiz}"
+                                Classes="PrimaryButton"
+                                HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

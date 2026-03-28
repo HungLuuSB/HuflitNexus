@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             xmlns:conv="using:HuflitNexus.Desktop.Presentation.Converters"
+             xmlns:moodle="clr-namespace:HuflitNexus.Desktop.Domain.Models.Moodle"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.ModuleDetailView"
+             x:DataType="vm:ModuleDetailViewModel">
+
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="{DynamicResource SidebarBackground}" Padding="40" BoxShadow="{DynamicResource CardShadow}">
+            <StackPanel Spacing="10">
+                <Button Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoBack}"
+                        Content="← Back to Modules" Classes="LinkButton"/>
+                <TextBlock Text="{Binding Module.Name}" FontSize="32" FontWeight="Heavy" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Margin="40">
+            <StackPanel Spacing="30">
+                <ItemsControl ItemsSource="{Binding AttachedFiles}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Classes="LinkButton" Command="{Binding $parent[UserControl].((vm:ModuleDetailViewModel)DataContext).OpenFile}" CommandParameter="{Binding}">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <TextBlock Text="📎"/>
+                                    <TextBlock Text="{Binding FileName}" TextDecorations="Underline"/>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

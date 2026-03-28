@@ -1,0 +1,16 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <SolidColorBrush x:Key="PrimaryBrand">#2B3674</SolidColorBrush>
+    <SolidColorBrush x:Key="PrimaryAccent">#4318FF</SolidColorBrush>
+    
+    <SolidColorBrush x:Key="AppBackground">#F4F7FE</SolidColorBrush>
+    <SolidColorBrush x:Key="SidebarBackground">#FFFFFF</SolidColorBrush>
+    <SolidColorBrush x:Key="NavHoverBackground">#F4F7FE</SolidColorBrush>
+    
+    <SolidColorBrush x:Key="TextPrimary">#2B3674</SolidColorBrush>
+    <SolidColorBrush x:Key="TextSecondary">#A3AED0</SolidColorBrush>
+    
+    <SolidColorBrush x:Key="DividerColor">#E9EDF7</SolidColorBrush>
+
+    <BoxShadows x:Key="CardShadow">0 2 10 0 #10111C44</BoxShadows>
+</ResourceDictionary>

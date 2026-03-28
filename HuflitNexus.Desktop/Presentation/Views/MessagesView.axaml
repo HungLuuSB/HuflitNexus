@@ -1,0 +1,206 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             xmlns:conv="using:HuflitNexus.Desktop.Presentation.Converters"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.MessagesView"
+             x:DataType="vm:MessagesViewModel">
+
+    <UserControl.Resources>
+        <conv:HtmlSanitizerConverter x:Key="HtmlSanitizer"/>
+    </UserControl.Resources>
+
+    <Grid ColumnDefinitions="350, *" Margin="20">
+        
+        <!-- Conversations List -->
+        <Border Grid.Column="0" 
+                Background="{DynamicResource SidebarBackground}" 
+                CornerRadius="16" 
+                Margin="0,0,20,0" 
+                BoxShadow="{DynamicResource CardShadow}">
+            <Grid RowDefinitions="Auto, *">
+                <StackPanel Grid.Row="0" Margin="20">
+                    <TextBlock Text="Messages" 
+                               FontSize="24" 
+                               FontWeight="Heavy" 
+                               Foreground="{DynamicResource PrimaryBrand}"/>
+                    <TextBox Margin="0,15,0,0" 
+                             Watermark="Search conversations..." 
+                             CornerRadius="8" 
+                             Background="{DynamicResource AppBackground}" 
+                             Foreground="{DynamicResource TextPrimary}"
+                             CaretBrush="{DynamicResource PrimaryAccent}"
+                             BorderThickness="0"/>
+                </StackPanel>
+
+                <ListBox Grid.Row="1" 
+                         ItemsSource="{Binding Conversations}" 
+                         SelectedItem="{Binding SelectedConversation}" 
+                         Background="Transparent" 
+                         BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="8" 
+                                    Padding="15" 
+                                    Background="Transparent">
+                                <Grid ColumnDefinitions="Auto, *">
+                                    <Border Grid.Column="0" 
+                                            Width="50" 
+                                            Height="50" 
+                                            CornerRadius="25" 
+                                            ClipToBounds="True" 
+                                            Margin="0,0,15,0"
+                                            Background="{DynamicResource NavHoverBackground}">
+                                        <Image Source="{Binding ImageUrl}" 
+                                               Stretch="UniformToFill"/>
+                                    </Border>
+                                    
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <TextBlock Grid.Column="0" 
+                                                       Text="{Binding Name}" 
+                                                       FontWeight="Bold" 
+                                                       FontSize="16" 
+                                                       Foreground="{DynamicResource TextPrimary}" 
+                                                       TextTrimming="CharacterEllipsis"/>
+                                            <Border Grid.Column="1" 
+                                                    Background="{DynamicResource PrimaryAccent}" 
+                                                    CornerRadius="10" 
+                                                    Padding="8,2" 
+                                                    IsVisible="{Binding UnreadCount, Converter={x:Static ObjectConverters.IsNotNull}}">
+                                                <TextBlock Text="{Binding UnreadCount}" 
+                                                           FontSize="12" 
+                                                           FontWeight="Bold" 
+                                                           Foreground="{DynamicResource SidebarBackground}"/>
+                                            </Border>
+                                        </Grid>
+                                        <TextBlock Text="{Binding Subname}" 
+                                                   FontSize="14" 
+                                                   Foreground="{DynamicResource TextSecondary}" 
+                                                   TextTrimming="CharacterEllipsis" 
+                                                   Margin="0,5,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <!-- Active Chat Window -->
+        <Border Grid.Column="1" 
+                Background="{DynamicResource SidebarBackground}" 
+                CornerRadius="16" 
+                BoxShadow="{DynamicResource CardShadow}">
+            <Grid>
+                <Grid RowDefinitions="Auto, *, Auto" 
+                      IsVisible="{Binding SelectedConversation, Converter={x:Static ObjectConverters.IsNotNull}}">
+                    
+                    <!-- Chat Header -->
+                    <Border Grid.Row="0" 
+                            BorderBrush="{DynamicResource DividerColor}" 
+                            BorderThickness="0,0,0,1" 
+                            Padding="20">
+                        <Grid ColumnDefinitions="Auto, *">
+                            <Border Grid.Column="0" 
+                                    Width="40" 
+                                    Height="40" 
+                                    CornerRadius="20" 
+                                    ClipToBounds="True" 
+                                    Margin="0,0,15,0"
+                                    Background="{DynamicResource NavHoverBackground}">
+                                <Image Source="{Binding SelectedConversation.ImageUrl}" 
+                                       Stretch="UniformToFill"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding SelectedConversation.Name}" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock Text="{Binding SelectedConversation.MemberCount, StringFormat='\{0\} participants'}" 
+                                           FontSize="12" 
+                                           Foreground="{DynamicResource TextSecondary}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Messages Area -->
+                    <ScrollViewer Grid.Row="1" x:Name="MessagesScrollViewer">
+                        <ItemsControl ItemsSource="{Binding Messages}" Margin="20">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="vm:MessageViewModel">
+                                    <Border Background="{Binding IsSender, Converter={x:Static conv:MessageConverters.BackgroundConverter}}" 
+                                            CornerRadius="12" 
+                                            Padding="15" 
+                                            Margin="0,5,0,5" 
+                                            HorizontalAlignment="{Binding IsSender, Converter={x:Static conv:MessageConverters.AlignmentConverter}}"
+                                            MaxWidth="400"
+                                            BoxShadow="{DynamicResource CardShadow}">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Message.Text, Converter={StaticResource HtmlSanitizer}}" 
+                                                       FontSize="14" 
+                                                       Foreground="{Binding IsSender, Converter={x:Static conv:MessageConverters.TextForegroundConverter}}" 
+                                                       TextWrapping="Wrap"/>
+                                            <TextBlock Text="{Binding Message.TimeCreated}" 
+                                                       FontSize="10" 
+                                                       Foreground="{DynamicResource TextSecondary}" 
+                                                       Margin="0,5,0,0" 
+                                                       HorizontalAlignment="Right"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- Input Area -->
+                    <Border Grid.Row="2" 
+                            BorderBrush="{DynamicResource DividerColor}" 
+                            BorderThickness="0,1,0,0" 
+                            Padding="20">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <TextBox Grid.Column="0" 
+                                     Text="{Binding MessageInput}" 
+                                     Watermark="Type a message..." 
+                                     Background="{DynamicResource AppBackground}" 
+                                     Foreground="{DynamicResource TextPrimary}"
+                                     CaretBrush="{DynamicResource PrimaryAccent}"
+                                     BorderThickness="0" 
+                                     CornerRadius="8" 
+                                     Padding="15,10" 
+                                     AcceptsReturn="True" 
+                                     MaxHeight="100"/>
+                            <Button Grid.Column="1" 
+                                    Command="{Binding SendMessageCommand}" 
+                                    Classes="PrimaryButton"
+                                    Margin="15,0,0,0" 
+                                    VerticalAlignment="Bottom">
+                                <TextBlock Text="Send" FontWeight="Bold"/>
+                            </Button>
+                        </Grid>
+                    </Border>
+                    
+                </Grid>
+                
+                <!-- Empty State -->
+                <StackPanel IsVisible="{Binding SelectedConversation, Converter={x:Static ObjectConverters.IsNull}}" 
+                            HorizontalAlignment="Center" 
+                            VerticalAlignment="Center"
+                            Spacing="10">
+                    <PathIcon Data="{StaticResource IconSettings}" 
+                              Width="48" 
+                              Height="48" 
+                              Foreground="{DynamicResource TextSecondary}"
+                              Opacity="0.5"/>
+                    <TextBlock Text="Select a conversation to start messaging" 
+                               HorizontalAlignment="Center" 
+                               FontSize="18" 
+                               Foreground="{DynamicResource TextSecondary}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

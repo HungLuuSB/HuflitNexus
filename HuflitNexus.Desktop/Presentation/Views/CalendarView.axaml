@@ -1,0 +1,98 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             xmlns:moodle="using:HuflitNexus.Desktop.Domain.Models.Moodle"
+             xmlns:conv="clr-namespace:HuflitNexus.Desktop.Presentation.Converters"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.CalendarView"
+             x:DataType="vm:CalendarViewModel">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Calendar Header -->
+        <Border Grid.Row="0" 
+                Background="{DynamicResource SidebarBackground}" 
+                Padding="40,30" 
+                BoxShadow="{DynamicResource CardShadow}">
+            <Grid ColumnDefinitions="*, Auto">
+                <!-- Month/Year Display -->
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="ACADEMIC SCHEDULE" 
+                               FontSize="12" 
+                               FontWeight="Bold" 
+                               Foreground="{DynamicResource PrimaryAccent}"/>
+                    <TextBlock Text="{Binding MonthYearText}" 
+                               FontSize="32" 
+                               FontWeight="Heavy" 
+                               Foreground="{DynamicResource TextPrimary}"/>
+                </StackPanel>
+                
+                <!-- Navigation Controls -->
+                <StackPanel Grid.Column="1" 
+                            Orientation="Horizontal" 
+                            Spacing="20" 
+                            VerticalAlignment="Center">
+                    <Button Content="←" 
+                            Classes="LinkButton" 
+                            Command="{Binding PreviousMonth}"/>
+                    <Button Content="→" 
+                            Classes="LinkButton" 
+                            Command="{Binding NextMonth}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Calendar Grid Area -->
+        <ScrollViewer Grid.Row="1" Margin="40">
+            <StackPanel Spacing="20">
+                <!-- Days of Week Header -->
+                <UniformGrid Columns="7">
+                    <TextBlock Text="SUN" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}"/>
+                    <TextBlock Text="MON" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}"/>
+                    <TextBlock Text="TUE" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}"/>
+                    <TextBlock Text="WED" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}"/>
+                    <TextBlock Text="THU" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}"/>
+                    <TextBlock Text="FRI" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}"/>
+                    <TextBlock Text="SAT" HorizontalAlignment="Center" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}"/>
+                </UniformGrid>
+
+                <!-- Calendar Days -->
+                <ItemsControl ItemsSource="{Binding Days}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <UniformGrid Columns="7"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="moodle:CalendarDay">
+                            <Border Height="120" 
+                                    Margin="4" 
+                                    CornerRadius="12" 
+                                    Background="{DynamicResource SidebarBackground}"
+                                    BorderBrush="{Binding IsToday, Converter={x:Static conv:CalendarConverters.TodayBrush}}"
+                                    BorderThickness="2"
+                                    Opacity="{Binding IsCurrentMonth, Converter={x:Static conv:CalendarConverters.MonthOpacity}}">
+                                <StackPanel Margin="10">
+                                    <TextBlock Text="{Binding Date.Day}" 
+                                               FontWeight="Bold" 
+                                               Foreground="{DynamicResource TextPrimary}"/>
+                                    
+                                    <ItemsControl ItemsSource="{Binding Events}" Margin="0,5">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="moodle:CalendarEvent">
+                                                <Border Height="4" 
+                                                        Margin="0,2" 
+                                                        CornerRadius="2" 
+                                                        Background="{DynamicResource PrimaryAccent}"
+                                                        ToolTip.Tip="{Binding Name}" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

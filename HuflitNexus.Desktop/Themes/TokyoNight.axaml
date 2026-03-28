@@ -1,0 +1,31 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <ResourceDictionary.ThemeDictionaries>
+        <!-- Tokyo Night Day (Light) -->
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="PrimaryBrand">#1a1b26</SolidColorBrush>
+            <SolidColorBrush x:Key="PrimaryAccent">#2e7de9</SolidColorBrush>
+            <SolidColorBrush x:Key="AppBackground">#e1e2e7</SolidColorBrush>
+            <SolidColorBrush x:Key="SidebarBackground">#d5d6db</SolidColorBrush>
+            <SolidColorBrush x:Key="NavHoverBackground">#c4c5ca</SolidColorBrush>
+            <SolidColorBrush x:Key="TextPrimary">#1a1b26</SolidColorBrush>
+            <SolidColorBrush x:Key="TextSecondary">#4c4f5e</SolidColorBrush>
+            <SolidColorBrush x:Key="DividerColor">#d5d6db</SolidColorBrush>
+            <BoxShadows x:Key="CardShadow">0 2 10 0 #1a1b2633</BoxShadows>
+        </ResourceDictionary>
+
+        <!-- Tokyo Night (Dark) -->
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="PrimaryBrand">#a9b1d6</SolidColorBrush>
+            <SolidColorBrush x:Key="PrimaryAccent">#7aa2f7</SolidColorBrush>
+            <SolidColorBrush x:Key="AppBackground">#1a1b26</SolidColorBrush>
+            <SolidColorBrush x:Key="SidebarBackground">#24283b</SolidColorBrush>
+            <SolidColorBrush x:Key="NavHoverBackground">#2f3349</SolidColorBrush>
+            <SolidColorBrush x:Key="TextPrimary">#c0caf5</SolidColorBrush>
+            <SolidColorBrush x:Key="TextSecondary">#565f89</SolidColorBrush>
+            <SolidColorBrush x:Key="DividerColor">#2f3349</SolidColorBrush>
+            <BoxShadows x:Key="CardShadow">0 10 20 0 #00000066</BoxShadows>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

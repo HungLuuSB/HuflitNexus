@@ -1,0 +1,135 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             xmlns:conv="using:HuflitNexus.Desktop.Presentation.Converters"
+             xmlns:moodle="clr-namespace:HuflitNexus.Desktop.Domain.Models.Moodle"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.CourseListView"
+             x:DataType="vm:CourseListViewModel">
+    
+    <UserControl.Resources>
+        <conv:PercentToAngleConverter x:Key="PercentToAngleConverter"/>
+        <conv:IntToBoolConverter x:Key="IntToBoolConverter"/>
+        <conv:PageNumberConverter x:Key="PageNumberConverter"/>
+    </UserControl.Resources>
+    
+    <UserControl.Styles>
+        <Style Selector="Button:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent"/>
+        </Style>
+
+        <Style Selector="RadioButton.FilterTab">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border BorderBrush="{TemplateBinding BorderBrush}" 
+                            BorderThickness="0,0,0,2"
+                            Background="{TemplateBinding Background}"
+                            Padding="{TemplateBinding Padding}">
+                        <TextBlock Text="{TemplateBinding Content}" FontWeight="Bold" VerticalAlignment="Center"/>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.FilterTab:checked">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}"/>
+        </Style>
+
+        <Style Selector="Border.CourseCard">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2"/>
+                    <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2"/>
+                </Transitions>
+            </Setter>
+            <Setter Property="BoxShadow" Value="{DynamicResource CardShadow}"/>
+        </Style>
+        <Style Selector="Border.CourseCard:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.02)"/>
+            <Setter Property="BoxShadow" Value="0 10 20 0 #20000000"/>
+        </Style>
+    
+        <Style Selector="Button.PaginationButton">
+            <Setter Property="Background" Value="{DynamicResource SidebarBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}"/>
+            <Setter Property="Padding" Value="20,10"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource DividerColor}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *, Auto" Margin="40">
+        
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Margin="0,0,0,30">
+            <TextBlock Text="My Courses" FontSize="32" FontWeight="Heavy" Foreground="{DynamicResource PrimaryBrand}"/>
+            
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="20" VerticalAlignment="Bottom">
+                <RadioButton Content="In Progress" Classes="FilterTab" IsChecked="True"
+                             Command="{Binding SetClassification}" CommandParameter="inprogress"/>
+                <RadioButton Content="Past" Classes="FilterTab" 
+                             Command="{Binding SetClassification}" CommandParameter="past"/>
+                <RadioButton Content="Future" Classes="FilterTab" 
+                             Command="{Binding SetClassification}" CommandParameter="future"/>
+            </StackPanel>
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Offset="{Binding ScrollPosition, Mode=TwoWay}">
+            <ItemsControl ItemsSource="{Binding Courses}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" VerticalAlignment="Top" HorizontalAlignment="Center"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="moodle:MoodleCourse">
+                        <Button Command="{Binding $parent[UserControl].((vm:CourseListViewModel)DataContext).OpenCourse}"
+                                CommandParameter="{Binding}"
+                                Background="Transparent" BorderThickness="0" Padding="0" Margin="0" Cursor="Hand">
+                                
+                            <Border Classes="CourseCard" 
+                                    Width="440" Height="400"
+                                    Background="{DynamicResource SidebarBackground}" 
+                                    CornerRadius="20" Padding="0" 
+                                    ClipToBounds="False"
+                                    BoxShadow="{DynamicResource CardShadow}"
+                                    Margin="25">
+                    
+                                <Grid RowDefinitions="250, *">
+                                    <Border Grid.Row="0" CornerRadius="20,20,0,0" ClipToBounds="True">
+                                        <Image Source="{Binding CourseBitmap}" Stretch="UniformToFill"/>
+                                    </Border>
+                        
+                                    <Grid Grid.Row="1" Margin="25">
+                                        <StackPanel Spacing="5" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding ShortName}" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                                            <TextBlock Text="{Binding FullName}" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" 
+                                                       TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" BorderBrush="{DynamicResource DividerColor}" BorderThickness="0,1,0,0" Padding="0,20,0,0">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Button Grid.Column="0" Content="Previous" Classes="PaginationButton"
+                        Command="{Binding PreviousPage}" IsEnabled="{Binding CanNavigatePrevious}"/>
+
+                <TextBlock Grid.Column="1" Text="{Binding PaginationStatus}" 
+                           VerticalAlignment="Center" HorizontalAlignment="Center" 
+                           Foreground="{DynamicResource TextSecondary}" FontWeight="Bold"/>
+
+                <Button Grid.Column="2" Content="Next" Classes="PaginationButton"
+                        Command="{Binding NextPage}" IsEnabled="{Binding CanNavigateNext}"/>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

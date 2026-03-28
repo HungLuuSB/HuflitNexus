@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="1000" d:DesignHeight="600"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.LibraryView"
+             x:DataType="vm:LibraryViewModel"
+             x:Name="RootControl">
+
+    <UserControl.Styles>
+        <Style Selector="TreeViewItem">
+            <Setter Property="Padding" Value="5"/>
+            <Setter Property="Margin" Value="0,2"/>
+        </Style>
+        <Style Selector="TreeViewItem:selected /template/ Border#PART_SelectedPipe">
+            <Setter Property="IsVisible" Value="False"/>
+        </Style>
+        <Style Selector="TreeViewItem:selected > Border > TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}"/>
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="{DynamicResource SidebarBackground}" Padding="40,30" BoxShadow="{DynamicResource CardShadow}">
+            <Grid ColumnDefinitions="*, Auto">
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="MATERIALS HUB" FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+                    <TextBlock Text="Centralized Library" FontSize="32" FontWeight="Heavy" Foreground="{DynamicResource TextPrimary}"/>
+                </StackPanel>
+
+                <TextBox Grid.Column="1" Text="{Binding SearchQuery}" Watermark="Search files..." Width="300" VerticalAlignment="Center" CornerRadius="8" Background="{DynamicResource AppBackground}" BorderThickness="0" Padding="15,10"/>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="1" Margin="40" Background="{DynamicResource SidebarBackground}" CornerRadius="16" BoxShadow="{DynamicResource CardShadow}">
+            <ScrollViewer>
+                <TreeView ItemsSource="{Binding FilteredCourseTree}" Margin="20">
+                    <TreeView.DataTemplates>
+                        
+                        <TreeDataTemplate DataType="vm:CourseNode" ItemsSource="{Binding Sections}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <PathIcon Data="{StaticResource IconCourses}" Foreground="{DynamicResource PrimaryBrand}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding CourseName}" FontWeight="Bold" FontSize="16" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </TreeDataTemplate>
+
+                        <TreeDataTemplate DataType="vm:SectionNode" ItemsSource="{Binding Files}">
+                            <StackPanel Orientation="Horizontal" Spacing="10">
+                                <PathIcon Data="{StaticResource IconFolder}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                <TextBlock Text="{Binding SectionName}" FontWeight="Medium" FontSize="14" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </TreeDataTemplate>
+
+                        <DataTemplate DataType="vm:LibraryFile">
+                            <Button Command="{Binding #RootControl.((vm:LibraryViewModel)DataContext).OpenFileCommand}" CommandParameter="{Binding}" Background="Transparent" BorderThickness="0" Padding="5,10" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                <Grid ColumnDefinitions="Auto, *, Auto">
+                                    <PathIcon Grid.Column="0" Data="{StaticResource IconFile}" VerticalAlignment="Center" Margin="0,0,10,0" Foreground="{DynamicResource PrimaryAccent}"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding Content.FileName}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Content.MimeType}" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="20,0,0,0"/>
+                                </Grid>
+                            </Button>
+                        </DataTemplate>
+
+                    </TreeView.DataTemplates>
+                </TreeView>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

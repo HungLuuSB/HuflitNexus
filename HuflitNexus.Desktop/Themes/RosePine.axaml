@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="PrimaryBrand">#575279</SolidColorBrush>
+            <SolidColorBrush x:Key="PrimaryAccent">#d7827e</SolidColorBrush>
+            <SolidColorBrush x:Key="AppBackground">#faf4ed</SolidColorBrush>
+            <SolidColorBrush x:Key="SidebarBackground">#fffaf3</SolidColorBrush>
+            <SolidColorBrush x:Key="NavHoverBackground">#f2e9de</SolidColorBrush>
+            <SolidColorBrush x:Key="TextPrimary">#575279</SolidColorBrush>
+            <SolidColorBrush x:Key="TextSecondary">#797593</SolidColorBrush>
+            <SolidColorBrush x:Key="DividerColor">#f2e9de</SolidColorBrush>
+            <BoxShadows x:Key="CardShadow">0 2 10 0 #57527933</BoxShadows>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="PrimaryBrand">#e0def4</SolidColorBrush>
+            <SolidColorBrush x:Key="PrimaryAccent">#eb6f92</SolidColorBrush>
+            <SolidColorBrush x:Key="AppBackground">#191724</SolidColorBrush>
+            <SolidColorBrush x:Key="SidebarBackground">#1f1d2e</SolidColorBrush>
+            <SolidColorBrush x:Key="NavHoverBackground">#26233a</SolidColorBrush>
+            <SolidColorBrush x:Key="TextPrimary">#e0def4</SolidColorBrush>
+            <SolidColorBrush x:Key="TextSecondary">#6e6a86</SolidColorBrush>
+            <SolidColorBrush x:Key="DividerColor">#26233a</SolidColorBrush>
+            <BoxShadows x:Key="CardShadow">0 10 20 0 #00000066</BoxShadows>
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>
