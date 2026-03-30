@@ -6,66 +6,123 @@
              xmlns:moodle="using:HuflitNexus.Desktop.Domain.Models.Moodle"
              x:Class="HuflitNexus.Desktop.Presentation.Views.CourseDetailView"
              x:DataType="vm:CourseDetailViewModel">
-    
+
     <UserControl.Resources>
-        <conv:HtmlSanitizerConverter x:Key="HtmlSanitizer"/>
+        <conv:HtmlSanitizerConverter x:Key="HtmlSanitizer" />
 
         <DataTemplate x:Key="ResourceTemplate" DataType="moodle:CourseModule">
-            <Border Background="{DynamicResource SidebarBackground}" CornerRadius="10" Margin="0,0,0,10" Padding="20" BoxShadow="{DynamicResource CardShadow}" ClipToBounds="False">
+            <Border Background="{DynamicResource SidebarBackground}"
+                    CornerRadius="12" Margin="0,0,0,15" Padding="20"
+                    BoxShadow="{DynamicResource CardShadow}"
+                    BorderBrush="{DynamicResource DividerColor}"
+                    BorderThickness="1"
+                    ClipToBounds="False">
                 <Grid ColumnDefinitions="Auto, *, Auto">
-                    <TextBlock Grid.Column="0" Text="RES" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}" Margin="0,0,15,0" VerticalAlignment="Center"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Name}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
+                    <Border Grid.Column="0" Width="48" Height="48"
+                            Background="#150090FF"
+                            BorderBrush="{DynamicResource PrimaryAccent}"
+                            BorderThickness="1.5"
+                            CornerRadius="12" Margin="0,0,18,0">
+                        <TextBlock Text="📄" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                        <TextBlock Text="{Binding Name}" FontWeight="Heavy" FontSize="16"
+                                   Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Background="{DynamicResource PrimaryAccent}" CornerRadius="6" Padding="8,3"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="RESOURCE" FontSize="10" FontWeight="Black" Foreground="White"
+                                           LetterSpacing="0.5" />
+                            </Border>
+                            <TextBlock Text="Course Document" FontSize="12" FontWeight="Medium"
+                                       Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"
+                                       Opacity="0.8" />
+                        </StackPanel>
                     </StackPanel>
-                    <Button Grid.Column="2" Content="Open" Classes="PrimaryButton" 
+                    <Button Grid.Column="2" Content="View Material" Classes="PrimaryButton"
                             Command="{Binding $parent[UserControl].((vm:CourseDetailViewModel)DataContext).OpenModule}"
-                            CommandParameter="{Binding}"
-                            ClipToBounds="False"/>
+                            CommandParameter="{Binding}" />
                 </Grid>
             </Border>
         </DataTemplate>
 
         <DataTemplate x:Key="AssignmentTemplate" DataType="moodle:CourseModule">
-            <Border Background="{DynamicResource NavHoverBackground}" CornerRadius="10" Margin="0,0,0,10" Padding="20" BorderBrush="{DynamicResource PrimaryAccent}" BorderThickness="1" ClipToBounds="False">
+            <Border Background="{DynamicResource SidebarBackground}"
+                    CornerRadius="12" Margin="0,0,0,15" Padding="20"
+                    BoxShadow="{DynamicResource CardShadow}"
+                    BorderBrush="{DynamicResource DividerColor}"
+                    BorderThickness="1"
+                    ClipToBounds="False">
                 <Grid ColumnDefinitions="Auto, *, Auto">
-                    <TextBlock Grid.Column="0" Text="ASN" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}" Margin="0,0,15,0" VerticalAlignment="Center"/>
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Name}" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
-                        <TextBlock Text="{Binding Description, Converter={StaticResource HtmlSanitizer}}" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap"/>
+                    <Border Grid.Column="0" Width="48" Height="48"
+                            Background="#15FF9671"
+                            BorderBrush="#FF9671"
+                            BorderThickness="1.5"
+                            CornerRadius="12" Margin="0,0,18,0">
+                        <TextBlock Text="📝" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                        <TextBlock Text="{Binding Name}" FontWeight="Heavy" FontSize="16"
+                                   Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Background="#FF9671" CornerRadius="6" Padding="8,3" VerticalAlignment="Center">
+                                <TextBlock Text="ASSIGNMENT" FontSize="10" FontWeight="Black" Foreground="White"
+                                           LetterSpacing="0.5" />
+                            </Border>
+                            <TextBlock Text="Submission Required" FontSize="12" FontWeight="Medium"
+                                       Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"
+                                       Opacity="0.8" />
+                        </StackPanel>
                     </StackPanel>
-                    <Button Grid.Column="2" Content="View" Classes="PrimaryButton"
+                    <Button Grid.Column="2" Content="Open Submission" Classes="WarningButton"
+                            Background="#FF9671" Foreground="White"
                             Command="{Binding $parent[UserControl].((vm:CourseDetailViewModel)DataContext).OpenModule}"
-                            CommandParameter="{Binding}"
-                            ClipToBounds="False"/>
+                            CommandParameter="{Binding}" />
                 </Grid>
             </Border>
         </DataTemplate>
-        
+
         <DataTemplate x:Key="QuizTemplate" DataType="moodle:CourseModule">
-            <Border Background="{DynamicResource AppBackground}" CornerRadius="10" Margin="0,0,0,10" Padding="20" BorderBrush="#FF9800" BorderThickness="1" BoxShadow="{DynamicResource CardShadow}" ClipToBounds="False">
+            <Border Background="{DynamicResource SidebarBackground}"
+                    CornerRadius="12" Margin="0,0,0,15" Padding="20"
+                    BoxShadow="{DynamicResource CardShadow}"
+                    BorderBrush="{DynamicResource DividerColor}"
+                    BorderThickness="1"
+                    ClipToBounds="False">
                 <Grid ColumnDefinitions="Auto, *, Auto">
-                    <Border Grid.Column="0" Background="#FF9800" CornerRadius="8" Padding="10,5" Margin="0,0,15,0" VerticalAlignment="Center">
-                        <TextBlock Text="QZ" FontWeight="Heavy" Foreground="White" FontSize="12"/>
+                    <Border Grid.Column="0" Width="48" Height="48"
+                            Background="#15FFD700"
+                            BorderBrush="#FFD700"
+                            BorderThickness="1.5"
+                            CornerRadius="12" Margin="0,0,18,0">
+                        <TextBlock Text="⏱️" FontSize="22" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
-                    
-                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                        <TextBlock Text="{Binding Name}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}"/>
-                        <TextBlock Text="{Binding Description, Converter={StaticResource HtmlSanitizer}}" 
-                                   FontSize="12" Foreground="{DynamicResource TextSecondary}" TextWrapping="Wrap" Margin="0,5,0,0"/>
+                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="6">
+                        <TextBlock Text="{Binding Name}" FontWeight="Heavy" FontSize="16"
+                                   Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis" />
+                        <StackPanel Orientation="Horizontal" Spacing="10">
+                            <Border Background="#FFD700" CornerRadius="6" Padding="8,3" VerticalAlignment="Center">
+                                <TextBlock Text="QUIZ" FontSize="10" FontWeight="Black" Foreground="White"
+                                           LetterSpacing="0.5" />
+                            </Border>
+                            <TextBlock Text="Timed Evaluation" FontSize="12" FontWeight="Medium"
+                                       Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"
+                                       Opacity="0.8" />
+                        </StackPanel>
                     </StackPanel>
-                    
-                    <Button Grid.Column="2" Content="Attempt" Classes="WarningButton"
+                    <Button Grid.Column="2" Content="Start Attempt" Classes="WarningButton"
+                            Background="#FFD700" Foreground="#0F111A"
                             Command="{Binding $parent[UserControl].((vm:CourseDetailViewModel)DataContext).OpenModule}"
-                            CommandParameter="{Binding}"
-                            ClipToBounds="False"/>
+                            CommandParameter="{Binding}" />
                 </Grid>
             </Border>
         </DataTemplate>
 
         <DataTemplate x:Key="LabelTemplate" DataType="moodle:CourseModule">
             <Border Margin="0,15,0,5" Padding="5" ClipToBounds="False">
-                <TextBlock Text="{Binding Description, Converter={StaticResource HtmlSanitizer}}" 
-                           FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource PrimaryBrand}" TextWrapping="Wrap"/>
+                <TextBlock Text="{Binding Description, Converter={StaticResource HtmlSanitizer}}"
+                           FontWeight="SemiBold" FontSize="16" Foreground="{DynamicResource PrimaryBrand}"
+                           TextWrapping="Wrap" />
             </Border>
         </DataTemplate>
 
@@ -73,19 +130,21 @@
                                     ResourceTemplate="{StaticResource ResourceTemplate}"
                                     AssignmentTemplate="{StaticResource AssignmentTemplate}"
                                     LabelTemplate="{StaticResource LabelTemplate}"
-                                    ForumTemplate="{StaticResource ResourceTemplate}" 
+                                    ForumTemplate="{StaticResource ResourceTemplate}"
                                     QuizTemplate="{StaticResource QuizTemplate}"
-                                    DefaultTemplate="{StaticResource ResourceTemplate}"/>
+                                    DefaultTemplate="{StaticResource ResourceTemplate}" />
     </UserControl.Resources>
 
     <Grid RowDefinitions="Auto, *">
-        <Border Grid.Row="0" Height="150" Background="{DynamicResource SidebarBackground}" Padding="40,0" BoxShadow="{DynamicResource CardShadow}">
+        <Border Grid.Row="0" Height="150" Background="{DynamicResource SidebarBackground}" Padding="40,0"
+                BoxShadow="{DynamicResource CardShadow}">
             <StackPanel VerticalAlignment="Center" Spacing="10">
                 <Button Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoBack}"
-                        Content="← Back to Courses" 
-                        Classes="LinkButton" 
-                        Margin="0,0,0,10"/>
-                <TextBlock Text="{Binding Course.FullName}" FontSize="28" FontWeight="Heavy" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
+                        Content="← Back to Courses"
+                        Classes="LinkButton"
+                        Margin="0,0,0,10" />
+                <TextBlock Text="{Binding Course.FullName}" FontSize="28" FontWeight="Heavy"
+                           Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap" />
             </StackPanel>
         </Border>
 
@@ -94,8 +153,10 @@
                 <ItemsControl.ItemTemplate>
                     <DataTemplate DataType="moodle:CourseSection">
                         <StackPanel Margin="0,0,0,30">
-                            <TextBlock Text="{Binding Name}" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,15"/>
-                            <ItemsControl ItemsControl.ItemsSource="{Binding Modules}" ItemTemplate="{StaticResource ModuleSelector}"/>
+                            <TextBlock Text="{Binding Name}" FontSize="22" FontWeight="Bold"
+                                       Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,15" />
+                            <ItemsControl ItemsControl.ItemsSource="{Binding Modules}"
+                                          ItemTemplate="{StaticResource ModuleSelector}" />
                         </StackPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>

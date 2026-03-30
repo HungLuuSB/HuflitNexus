@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AvaloniaProject">
+    <option name="projectPerEditor">
+      <map>
+        <entry key="HuflitNexus.Desktop/App.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/MainWindow.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/ActiveQuizView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/AssignmentDetailView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/CalendarView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/CourseDetailView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/CourseListView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/HomeView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/LibraryView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/MessagesView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/ModuleDetailView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/QuizDetailView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/SettingsView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Presentation/Views/UserProfileView.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Styles/Icons.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Styles/Theme.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/BrandColors.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/Cappuccino.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/Catppuccin.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/Gruvbox.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/Light.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/Monokai.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/Nord.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/OneDark.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/RosePine.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/Solarized.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+        <entry key="HuflitNexus.Desktop/Themes/TokyoNight.axaml" value="HuflitNexus.Desktop/HuflitNexus.Desktop.csproj" />
+      </map>
+    </option>
+  </component>
+</project>

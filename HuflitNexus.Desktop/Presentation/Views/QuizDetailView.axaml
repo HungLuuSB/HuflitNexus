@@ -8,6 +8,7 @@
 
     <UserControl.Resources>
         <conv:HtmlSanitizerConverter x:Key="HtmlSanitizer"/>
+        <conv:UnixTimestampToDateTimeConverter x:Key="UnixToDateTime"/>
     </UserControl.Resources>
     
     <Grid RowDefinitions="Auto, *" ClipToBounds="False">
@@ -48,14 +49,27 @@
                         <ItemsControl ItemsSource="{Binding PastAttempts}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="moodle:QuizAttempt">
-                                    <Grid ColumnDefinitions="Auto, *, Auto" Margin="0,10">
-                                        <TextBlock Grid.Column="0" Text="{Binding AttemptNumber, StringFormat='Attempt {0}'}" 
-                                                   FontWeight="SemiBold" Width="120" Foreground="{DynamicResource TextPrimary}"/>
-                                        <TextBlock Grid.Column="1" Text="{Binding State}" 
-                                                   Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
-                                        <TextBlock Grid.Column="2" Text="{Binding SumGrades, StringFormat='Grade: {0:F2}'}" 
-                                                   FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
-                                    </Grid>
+                                    <Border BorderThickness="0 0 0 1" 
+                                            Background="{DynamicResource NavHoverBackground}" 
+                                            BorderBrush="{DynamicResource PrimaryAccent}" 
+                                            CornerRadius="12" 
+                                            Padding="30" Margin="0,20,0,0">
+                                        <Grid ColumnDefinitions="Auto, *, Auto" RowDefinitions="Auto, Auto, Auto">
+                                            <TextBlock Grid.Row="0" Grid.Column="0" Text="{Binding AttemptNumber, StringFormat='Attempt {0}'}" 
+                                                       FontWeight="SemiBold" Width="120" Foreground="{DynamicResource TextPrimary}"/>
+                                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding State}" 
+                                                       Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                            <TextBlock Grid.Row="0" Grid.Column="2" Text="{Binding SumGrades, StringFormat='Grade: {0:F2}'}" 
+                                                       FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
+
+                                            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,10,0,0"
+                                                       Text="{Binding TimeStart, Converter={StaticResource UnixToDateTime}, StringFormat='Started: {0:dd/MM/yyyy HH:mm}'}"
+                                                       FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                                            <TextBlock Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3"
+                                                       Text="{Binding TimeFinish, Converter={StaticResource UnixToDateTime}, StringFormat='Finished: {0:dd/MM/yyyy HH:mm}'}"
+                                                       FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                                        </Grid>
+                                    </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>

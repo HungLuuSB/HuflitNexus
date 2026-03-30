@@ -3,6 +3,7 @@
              xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
              xmlns:conv="using:HuflitNexus.Desktop.Presentation.Converters"
              xmlns:moodle="clr-namespace:HuflitNexus.Desktop.Domain.Models.Moodle"
+             xmlns:global="clr-namespace:"
              x:Class="HuflitNexus.Desktop.Presentation.Views.AssignmentDetailView"
              x:DataType="vm:AssignmentDetailViewModel">
 
@@ -15,7 +16,7 @@
             <StackPanel Spacing="10">
                 <Button Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).GoBack}"
                         Content="← Back to Modules" Classes="LinkButton" Margin="0,0,0,10"/>
-                <TextBlock Text="ASSIGNMENT SUBMISSION" 
+                <TextBlock Text="ASSIGNMENT WORKSPACE" 
                            FontSize="12" FontWeight="Bold" Foreground="{DynamicResource PrimaryAccent}"/>
                 <TextBlock Text="{Binding Assignment.Name}" 
                            FontSize="32" FontWeight="Heavy" Foreground="{DynamicResource TextPrimary}" TextWrapping="Wrap"/>
@@ -28,43 +29,19 @@
             <StackPanel Spacing="30" ClipToBounds="False">
                 
                 <Border Background="{DynamicResource NavHoverBackground}" 
-                        BorderBrush="{DynamicResource PrimaryAccent}" BorderThickness="1"
+                        BorderBrush="{DynamicResource PrimaryAccent}" 
+                        BorderThickness="1"
                         CornerRadius="12" Padding="30" Margin="0,20,0,0"
                         IsVisible="{Binding HasFeedback}" ClipToBounds="False">
                     <StackPanel Spacing="20">
                         <TextBlock Text="Instructor Feedback" FontWeight="Heavy" FontSize="20" Foreground="{DynamicResource PrimaryAccent}"/>
                         <Separator Background="{DynamicResource PrimaryAccent}" Opacity="0.3"/>
-                        
                         <Grid ColumnDefinitions="150, *" RowDefinitions="Auto,Auto">
                             <TextBlock Grid.Row="0" Grid.Column="0" Text="Grade:" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,10"/>
                             <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding FeedbackGrade}" FontWeight="Bold" FontSize="18" Foreground="{DynamicResource TextPrimary}" Margin="0,0,0,10"/>
-
                             <TextBlock Grid.Row="1" Grid.Column="0" Text="Graded on:" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
                             <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding FeedbackDate}" Foreground="{DynamicResource TextPrimary}"/>
                         </Grid>
-
-                        <StackPanel IsVisible="{Binding FeedbackComments, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" Spacing="10" Margin="0,15,0,0">
-                            <TextBlock Text="Comments:" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}"/>
-                            <Border Background="{DynamicResource AppBackground}" CornerRadius="8" Padding="15">
-                                <TextBlock Text="{Binding FeedbackComments, Converter={StaticResource HtmlSanitizer}}" 
-                                           TextWrapping="Wrap" Foreground="{DynamicResource TextPrimary}" LineHeight="22"/>
-                            </Border>
-                        </StackPanel>
-
-                        <ItemsControl ItemsSource="{Binding FeedbackFiles}" Margin="0,15,0,0">
-                            <ItemsControl.ItemTemplate>
-                                <DataTemplate DataType="moodle:ModuleContent">
-                                    <Button Classes="LinkButton" 
-                                            Command="{Binding $parent[UserControl].((vm:AssignmentDetailViewModel)DataContext).OpenSubmittedFile}"
-                                            CommandParameter="{Binding}">
-                                        <StackPanel Orientation="Horizontal" Spacing="10">
-                                            <TextBlock Text="📄"/>
-                                            <TextBlock Text="{Binding FileName}" TextDecorations="Underline"/>
-                                        </StackPanel>
-                                    </Button>
-                                </DataTemplate>
-                            </ItemsControl.ItemTemplate>
-                        </ItemsControl>
                     </StackPanel>
                 </Border>
                 
@@ -89,7 +66,7 @@
                             <TextBlock Grid.Row="0" Grid.Column="1" Classes="Value" Text="{Binding OpenedDate}"/>
                             <TextBlock Grid.Row="1" Grid.Column="0" Classes="Key" Text="Due:"/>
                             <TextBlock Grid.Row="1" Grid.Column="1" Classes="Value" Text="{Binding DueDate}"/>
-                            <TextBlock Grid.Row="2" Grid.Column="0" Classes="Key" Text="Submission status:"/>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Classes="Key" Text="Status:"/>
                             <TextBlock Grid.Row="2" Grid.Column="1" Classes="Value" Text="{Binding SubmissionState}"/>
                             <TextBlock Grid.Row="3" Grid.Column="0" Classes="Key" Text="Grading status:"/>
                             <TextBlock Grid.Row="3" Grid.Column="1" Classes="Value" Text="{Binding GradingStatus}"/>
@@ -102,41 +79,106 @@
                 </Border>
 
                 <Border Classes="SettingsCard" ClipToBounds="False">
-                    <StackPanel Spacing="20" ClipToBounds="False">
-                        <TextBlock Text="Submission Payload" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrand}"/>
-                        <Separator Background="{DynamicResource DividerColor}"/>
-                        <Grid ColumnDefinitions="*, Auto" Background="{DynamicResource AppBackground}">
-                            <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
-                                <TextBlock Text="📎" IsVisible="{Binding HasSelectedFile}"/>
-                                <TextBlock Text="{Binding SelectedFileName}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold"/>
-                            </StackPanel>
-                            <Button Grid.Column="1" Content="Browse Files..." Click="OnSelectFileClicked" Classes="LinkButton" Foreground="{DynamicResource PrimaryAccent}"/>
-                        </Grid>
-                        <Button Content="Submit Assignment" Classes="PrimaryButton" Command="{Binding SubmitAssignmentAsync}"
-                                IsEnabled="{Binding HasSelectedFile}" HorizontalAlignment="Right"/>
-                    </StackPanel>
-                </Border>
-                
-                <Border Classes="SettingsCard" IsVisible="{Binding SubmittedFiles.Count}">
-                    <StackPanel Spacing="20">
-                        <TextBlock Text="Submitted Files" FontWeight="Bold" Foreground="{DynamicResource PrimaryBrand}"/>
-                        <Separator Background="{DynamicResource DividerColor}"/>
-                        <ItemsControl ItemsSource="{Binding SubmittedFiles}">
+                    <StackPanel Spacing="25" ClipToBounds="False">
+                        
+                        <TextBlock Text="Your Files" FontWeight="Heavy" FontSize="20" Foreground="{DynamicResource PrimaryBrand}"/>
+                        
+                        <Button Click="OnSelectFileClicked" Background="Transparent" BorderThickness="0" Padding="0" 
+                                HorizontalAlignment="Stretch" Cursor="Hand" IsVisible="{Binding IsEditable}">
+                            <Panel>
+                                <Rectangle Fill="{DynamicResource NavHoverBackground}"
+                                           Stroke="{DynamicResource PrimaryAccent}"
+                                           StrokeThickness="2"
+                                           StrokeDashArray="6,4" 
+                                           RadiusX="12" 
+                                           RadiusY="12"/>
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="12" Margin="40">
+                                    <TextBlock Text="☁️" FontSize="36" HorizontalAlignment="Center" Opacity="0.8"/>
+                                    <TextBlock Text="Click to browse your device for files" 
+                                               FontSize="15" FontWeight="Bold" 
+                                               Foreground="{DynamicResource PrimaryAccent}" 
+                                               HorizontalAlignment="Center"/>
+                                    <TextBlock Text="Add files to your workspace before saving." 
+                                               FontSize="12" Foreground="{DynamicResource TextSecondary}" 
+                                               HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Panel>
+                        </Button>
+
+                        <Separator Background="{DynamicResource DividerColor}" IsVisible="{Binding IsEditable}"/>
+                        
+                        <TextBlock Text="No files have been added yet." FontStyle="Italic" Foreground="{DynamicResource TextSecondary}" 
+                                   IsVisible="{Binding !HasAnyFiles}" Margin="0,10,0,0" />
+                        
+                        <ItemsControl ItemsSource="{Binding ServerFiles}" IsVisible="{Binding HasServerFiles}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="moodle:ModuleContent">
-                                    <Button Classes="LinkButton" Command="{Binding $parent[UserControl].((vm:AssignmentDetailViewModel)DataContext).OpenSubmittedFile}" CommandParameter="{Binding}" Margin="0,0,0,10">
-                                        <StackPanel Orientation="Horizontal" Spacing="10">
-                                            <TextBlock Text="✅"/>
-                                            <TextBlock Text="{Binding FileName}" FontWeight="SemiBold" TextDecorations="Underline"/>
-                                        </StackPanel>
-                                    </Button>
+                                    <Border Background="{DynamicResource SidebarBackground}" 
+                                            CornerRadius="8" Padding="15" Margin="0,5"
+                                            BorderBrush="{DynamicResource DividerColor}" BorderThickness="1"
+                                            BoxShadow="0 2 6 0 #08000000">
+                                        <Grid ColumnDefinitions="Auto, *, Auto">
+                                            
+                                            <Button Grid.Column="0" Classes="LinkButton" Margin="0,0,15,0"
+                                                    Command="{Binding $parent[UserControl].((vm:AssignmentDetailViewModel)DataContext).OpenSubmittedFile}" 
+                                                    CommandParameter="{Binding}">
+                                                <TextBlock Text="📄" FontSize="20"/>
+                                            </Button>
+                                            
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding FileName}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Saved to Moodle" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                                            </StackPanel>
+                                            
+                                            <Button Grid.Column="2" Content="Remove" Classes="LinkButton" Foreground="#FF3B30" FontWeight="Bold"
+                                                    IsVisible="{Binding $parent[UserControl].((vm:AssignmentDetailViewModel)DataContext).IsEditable}"
+                                                    Command="{Binding $parent[UserControl].((vm:AssignmentDetailViewModel)DataContext).RemoveServerFile}" 
+                                                    CommandParameter="{Binding}"/>
+                                        </Grid>
+                                    </Border>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
                         </ItemsControl>
-                        <Button Content="Edit Submission" Command="{Binding EnableEditMode}" IsVisible="{Binding !IsEditMode}"
-                                IsEnabled="{Binding !IsSubmissionLocked}" Classes="LinkButton" HorizontalAlignment="Right"/>
+
+                        <ItemsControl ItemsSource="{Binding LocalStagedFiles}" IsVisible="{Binding HasStagedFiles}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="global:LocalFileItem">
+                                    <Border Background="{DynamicResource SidebarBackground}" 
+                                            CornerRadius="8" Padding="15" Margin="0,5"
+                                            BorderBrush="#FFB547" BorderThickness="1"
+                                            BoxShadow="0 2 6 0 #08000000">
+                                        <Grid ColumnDefinitions="Auto, *, Auto">
+                                            <TextBlock Grid.Column="0" Text="📁" VerticalAlignment="Center" Margin="0,0,15,0" FontSize="20"/>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding FileName}" Foreground="{DynamicResource TextPrimary}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                                <TextBlock Text="Pending Save (Unsaved)" FontSize="11" Foreground="#FFB547" FontWeight="Bold"/>
+                                            </StackPanel>
+                                            <Button Grid.Column="2" Content="Remove" Classes="LinkButton" Foreground="#FF3B30" FontWeight="Bold"
+                                                    Command="{Binding $parent[UserControl].((vm:AssignmentDetailViewModel)DataContext).RemoveStagedFile}" 
+                                                    CommandParameter="{Binding}"/>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="15" Margin="0,15,0,0">
+    
+                            <Button Content="Save Changes" 
+                                    Classes="SecondaryButton" 
+                                    Command="{Binding SubmitChangesAsync}"
+                                    IsEnabled="{Binding HasUnsavedChanges}"/>
+    
+                            <Button Content="Submit Final Assignment" 
+                                    Classes="PrimaryButton" 
+                                    Command="{Binding SubmitForGradingAsync}"
+                                    IsEnabled="{Binding CanSubmitFinal}"
+                                    ToolTip.Tip="Save your changes first to unlock final submission."/>
+                        </StackPanel>
+                                
                     </StackPanel>
                 </Border>
+
             </StackPanel>
         </ScrollViewer>
     </Grid>

@@ -49,7 +49,7 @@ namespace HuflitNexus.Desktop.Presentation.Views
                     if (this.DataContext is AssignmentDetailViewModel viewModel)
                     {
                         Console.WriteLine($"[INFO] AssignmentDetailView: File selected via OS Picker: {localPath}");
-                        viewModel.SetSelectedFile(localPath);
+                        viewModel.AddStagedFile(localPath);
                     }
                 }
                 else

@@ -1,0 +1,84 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
+             xmlns:models="using:HuflitNexus.Desktop.Domain.Models"
+             xmlns:external="clr-namespace:HuflitNexus.Desktop.Domain.Models.External"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.NotebookView"
+             x:DataType="vm:NotebookViewModel">
+
+    <Grid ColumnDefinitions="250, 320, *">
+        
+        <Border Grid.Column="0" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource DividerColor}" BorderThickness="0,0,1,0">
+            <StackPanel Margin="0,30,0,0">
+                <TextBlock Text="Nexus Vault" FontWeight="Heavy" FontSize="18" Margin="25,0,0,20" Foreground="{DynamicResource TextPrimary}"/>
+                
+                <RadioButton Content="All Notes" Classes="NavButton" IsChecked="True"/>
+                <RadioButton Content="⭐ Starred" Classes="NavButton" />
+                
+                <TextBlock Text="COURSES" FontWeight="Bold" FontSize="12" Margin="25,30,0,10" Foreground="{DynamicResource TextSecondary}"/>
+                <RadioButton Content="Operating Systems" Classes="NavButton" />
+                <RadioButton Content="Data Structures" Classes="NavButton" />
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Column="1" Background="{DynamicResource AppBackground}" BorderBrush="{DynamicResource DividerColor}" BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="Auto, *">
+                
+                <Border Grid.Row="0" Padding="20">
+                    <Grid ColumnDefinitions="*, Auto">
+                        <TextBox Grid.Column="0" Classes="Clean" Text="{Binding SearchQuery, Mode=TwoWay}" Watermark="Search vault..." CornerRadius="8" Margin="0,0,10,0"/>
+                        <Button Grid.Column="1" Command="{Binding CreateNewNoteAsync}" Content="+" Classes="IconButton" Width="35" Height="35" CornerRadius="8"/>
+                    </Grid>
+                </Border>
+
+                <ListBox Grid.Row="1" Classes="VaultList" ItemsSource="{Binding FilteredNotes}" SelectedItem="{Binding SelectedNote}" Background="Transparent">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="external:NoteMetadata">
+                            <Border Classes="NoteCard" Padding="15" Margin="10,0,10,10" CornerRadius="8" Background="{DynamicResource SidebarBackground}" BoxShadow="{DynamicResource CardShadow}">
+                                <StackPanel Spacing="5">
+                                    <Grid ColumnDefinitions="*, Auto">
+                                        <TextBlock Grid.Column="0" Text="{Binding Title}" FontWeight="Bold" Foreground="{DynamicResource TextPrimary}" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Grid.Column="1" Text="{Binding LastModified, StringFormat={}{0:MMM dd}}" FontSize="11" Foreground="{DynamicResource TextSecondary}"/>
+                                    </Grid>
+                                    <TextBlock Text="{Binding PreviewText}" FontSize="12" Foreground="{DynamicResource TextSecondary}" TextTrimming="CharacterEllipsis" MaxLines="2" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <Grid Grid.Column="2" RowDefinitions="Auto, *">
+            <Grid.IsVisible>
+                <Binding Path="SelectedNote" Converter="{x:Static ObjectConverters.IsNotNull}"/>
+            </Grid.IsVisible>
+            
+            <Border Grid.Row="0" Padding="30,20" BorderBrush="{DynamicResource DividerColor}" BorderThickness="0,0,0,1">
+                <Grid ColumnDefinitions="*, Auto">
+                    <TextBox Classes="Clean" Grid.Column="0" Text="{Binding SelectedNote.Title, Mode=TwoWay}" 
+                             FontSize="24" FontWeight="Heavy" BorderThickness="0" Background="Transparent" Watermark="Note Title..."/>
+                    
+                    <Button Grid.Column="1" Classes="SecondaryButton" Command="{Binding ToggleEditMode}">
+                        <Panel>
+                            <TextBlock Text="Preview" IsVisible="{Binding IsEditing}"/>
+                            <TextBlock Text="Edit" IsVisible="{Binding !IsEditing}"/>
+                        </Panel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <TextBox Classes="Clean" Text="{Binding NoteContent, Mode=TwoWay}" IsVisible="{Binding IsEditing}"
+                         AcceptsReturn="True" TextWrapping="Wrap" Background="Transparent" BorderThickness="0"
+                         FontFamily="Cascadia Code, Consolas, Monospace" Padding="30" 
+                         Watermark="Start typing your markdown..."/>
+
+                <ScrollViewer IsVisible="{Binding !IsEditing}" Padding="30">
+                    <md:MarkdownScrollViewer Markdown="{Binding NoteContent}" />
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,178 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+        xmlns:views="using:HuflitNexus.Desktop.Presentation.Views"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1200" d:DesignHeight="800"
+        x:Class="HuflitNexus.Desktop.MainWindow"
+        x:DataType="vm:MainViewModel"
+        Title="HuflitNexus - Learning Hub"
+        Background="{DynamicResource AppBackground}"
+        Width="1280" Height="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Styles>
+        <Style Selector="Grid.SettingsOverlay">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.25" Easing="QuarticEaseOut"/>
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Border.SettingsCard">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.35" Easing="QuarticEaseOut"/>
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.NavButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+            <Setter Property="Padding" Value="20,15"/>
+            <Setter Property="Margin" Value="10,2"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Background="{TemplateBinding Background}" 
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}">
+                        <StackPanel Orientation="Horizontal" Spacing="15">
+                            <PathIcon Data="{TemplateBinding Tag}" Width="18" Height="18" Foreground="{TemplateBinding Foreground}"/>
+                            <TextBlock Text="{TemplateBinding Content}" FontSize="15" FontWeight="Medium" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="RadioButton.NavButton:pointerover">
+            <Setter Property="Background" Value="{DynamicResource NavHoverBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryBrand}"/>
+        </Style>
+        <Style Selector="RadioButton.NavButton:checked">
+            <Setter Property="Background" Value="{DynamicResource AppBackground}"/>
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}"/>
+        </Style>
+    </Window.Styles>
+
+    <Grid>
+        <Grid ColumnDefinitions="250, *">
+            <Border Grid.Column="0" Background="{DynamicResource SidebarBackground}" BorderBrush="{DynamicResource DividerColor}" BorderThickness="0,0,1,0">
+                <Grid RowDefinitions="Auto, *, Auto" Margin="0,30,0,30">
+                    <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="15" Margin="25,0,0,40">
+                        <Border Background="{DynamicResource PrimaryAccent}" Width="35" Height="35" CornerRadius="8">
+                            <TextBlock Text="H" Foreground="White" FontWeight="Bold" FontSize="20" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="HUFLIT" FontSize="18" FontWeight="Heavy" Foreground="{DynamicResource PrimaryBrand}"/>
+                            <TextBlock Text="LEARNING HUB" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource TextSecondary}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="1">
+                        <RadioButton Classes="NavButton" Content="Home" Tag="{StaticResource IconHome}" Command="{Binding NavigateToHome}" IsChecked="True"/>
+                        <RadioButton Classes="NavButton" Content="Courses" Tag="{StaticResource IconCourses}" Command="{Binding NavigateToCourses}"/>
+                        <RadioButton Classes="NavButton" Content="Calendar" Tag="{StaticResource IconCalendar}" Command="{Binding NavigateToCalendar}"/>
+                        <RadioButton Classes="NavButton" Content="Messages" Tag="{StaticResource IconCalendar}" Command="{Binding NavigateToMessages}"/>
+                        <RadioButton Classes="NavButton" Content="Library" Tag="{StaticResource IconCourses}" Command="{Binding NavigateToLibrary}"/>
+                        <RadioButton Classes="NavButton" Content="Notebook" Tag="{StaticResource IconNotes}" Command="{Binding NavigateToNotebook}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2">
+                        <Button Command="{Binding OpenLoginInBrowser}" Background="Transparent" Margin="10,0" Padding="20,15" CornerRadius="8" HorizontalAlignment="Stretch">
+                            <StackPanel Orientation="Horizontal" Spacing="15">
+                                <PathIcon Data="{StaticResource IconLogout}" Width="18" Height="18" Foreground="{DynamicResource TextSecondary}"/>
+                                <TextBlock Text="Moodle Login" FontSize="15" FontWeight="Medium" Foreground="{DynamicResource TextSecondary}"/>
+                            </StackPanel>
+                        </Button>
+                        <Button Command="{Binding ToggleSettings}" Background="Transparent" Margin="10,0" Padding="20,15" CornerRadius="8" HorizontalAlignment="Stretch">
+                            <StackPanel Orientation="Horizontal" Spacing="15">
+                                <PathIcon Data="{StaticResource IconSettings}" Width="18" Height="18" Foreground="{DynamicResource TextSecondary}"/>
+                                <TextBlock Text="Settings" FontSize="15" FontWeight="Medium" Foreground="{DynamicResource TextSecondary}"/>
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <Grid Grid.Column="1" RowDefinitions="90, *">
+                <Border Grid.Row="0" Background="{DynamicResource AppBackground}">
+                    <Grid ColumnDefinitions="*, Auto" Margin="40,0">
+                        <Border Grid.Column="0" Background="{DynamicResource SidebarBackground}" CornerRadius="20" Height="45" Width="350" HorizontalAlignment="Left" BoxShadow="0 2 10 0 #05111C44">
+                            <Grid ColumnDefinitions="Auto, *">
+                                <TextBlock Grid.Column="0" Text="🔍" Margin="15,0,10,0" VerticalAlignment="Center"/>
+                                <TextBox Grid.Column="1" Background="Transparent" BorderThickness="0" Watermark="Search syllabus..." VerticalAlignment="Center"/>
+                            </Grid>
+                        </Border>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="20" VerticalAlignment="Center">
+                            <Button Command="{Binding NavigateToUserProfile}" Background="Transparent" BorderThickness="0" Padding="0" Cursor="Hand">
+                                <StackPanel Orientation="Horizontal" Spacing="20">
+                                    <TextBlock Text="{Binding UserFullName}" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="{DynamicResource TextPrimary}"/>
+                                    <Border Width="40" Height="40" CornerRadius="20" ClipToBounds="True">
+                                        <Image Source="{Binding ProfileBitmap}" Width="40" Height="40" Stretch="UniformToFill"/>
+                                    </Border>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <ProgressBar Grid.Row="1" IsIndeterminate="True" IsVisible="{Binding IsLoading}" VerticalAlignment="Top" Height="3" ZIndex="1000" Foreground="{DynamicResource PrimaryAccent}" Background="Transparent"/>
+                
+                <ContentControl Grid.Row="1" Content="{Binding CurrentPage}">
+                    <ContentControl.DataTemplates>
+                        <DataTemplate DataType="vm:HomeViewModel"><views:HomeView /></DataTemplate>
+                        <DataTemplate DataType="vm:CourseListViewModel"><views:CourseListView /></DataTemplate>
+                        <DataTemplate DataType="vm:CalendarViewModel"><views:CalendarView /></DataTemplate>
+                        <DataTemplate DataType="vm:CourseDetailViewModel"><views:CourseDetailView /></DataTemplate>
+                        <DataTemplate DataType="vm:ModuleDetailViewModel"><views:ModuleDetailView /></DataTemplate>
+                        <DataTemplate DataType="vm:AssignmentDetailViewModel"><views:AssignmentDetailView /></DataTemplate>
+                        <DataTemplate DataType="vm:QuizDetailViewModel"><views:QuizDetailView /></DataTemplate>
+                        <DataTemplate DataType="vm:UserProfileViewModel"><views:UserProfileView /></DataTemplate>
+                        <DataTemplate DataType="vm:MessagesViewModel"><views:MessagesView /></DataTemplate>
+                        <DataTemplate DataType="vm:LibraryViewModel"><views:LibraryView /></DataTemplate>
+                        <DataTemplate DataType="vm:PdfReaderViewModel"><views:PdfReaderView /></DataTemplate>
+                        <DataTemplate DataType="vm:NotebookViewModel"><views:NotebookView /></DataTemplate>
+                    </ContentControl.DataTemplates>
+                </ContentControl>
+            </Grid>
+        </Grid>
+
+        <Grid IsVisible="{Binding IsSettingsOpen}" Background="#80000000">
+            <Button Background="Transparent" BorderThickness="0" Command="{Binding ToggleSettings}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>
+
+            <Border Width="700" Height="600"
+                    Background="{DynamicResource SidebarBackground}"
+                    CornerRadius="24"
+                    BoxShadow="0 25 50 0 #80000000"
+                    BorderBrush="{DynamicResource DividerColor}"
+                    BorderThickness="1"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                
+                <Grid RowDefinitions="Auto, *">
+                    <Border Grid.Row="0" Padding="30,25" BorderBrush="{DynamicResource DividerColor}" BorderThickness="0,0,0,1">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <StackPanel Spacing="5">
+                                <TextBlock Text="App Settings" FontSize="20" FontWeight="Heavy" Foreground="{DynamicResource PrimaryAccent}"/>
+                                <TextBlock Text="Customize your learning environment" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="✕" Command="{Binding ToggleSettings}" Classes="LinkButton" FontSize="20" FontWeight="Bold"/>
+                        </Grid>
+                    </Border>
+
+                    <ContentControl Grid.Row="1" Content="{Binding SettingsVM}">
+                        <ContentControl.ContentTemplate>
+                            <DataTemplate DataType="vm:SettingsViewModel">
+                                <views:SettingsView />
+                            </DataTemplate>
+                        </ContentControl.ContentTemplate>
+                    </ContentControl>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

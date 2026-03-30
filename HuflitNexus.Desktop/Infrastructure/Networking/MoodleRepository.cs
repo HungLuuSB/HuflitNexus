@@ -42,6 +42,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
                          $"&sort=fullname" + 
                          $"&moodlewsrestformat=json";
 
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
             try
             {
                 HttpResponseMessage response = await _httpClient.GetAsync(url);
@@ -67,6 +68,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
 
             // wsfunction=core_course_get_recent_courses
             string requestUrl = $"{BaseApiUrl}?wstoken={token}&wsfunction=core_course_get_recent_courses&limit={limit}&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {requestUrl}");
 
             try
             {
@@ -97,6 +99,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<MoodleSiteInfo?> GetSiteInfoAsync(string token)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=core_webservice_get_site_info&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
             try
             {
                 HttpResponseMessage response = await _httpClient.GetAsync(url);
@@ -111,6 +114,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         {
             // The specific Moodle Web Service function for course modules
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=core_course_get_contents&courseid={courseId}&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
 
             try
             {
@@ -132,7 +136,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         }
         
         /// <inheritdoc/>
-        public async Task<FileUploadResponse?> UploadDraftFileAsync(string token, string filePath)
+        public async Task<FileUploadResponse?> UploadDraftFileAsync(string token, string filePath, int? existingItemId = null)
         {
             if (!File.Exists(filePath))
             {
@@ -141,12 +145,15 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
 
             // CRITICAL FIX 1: Use upload.php and the parameter 'token' instead of 'wstoken'
             string url = $"{UploadApiUrl}?token={token}";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
             string fileName = Path.GetFileName(filePath);
 
             using var form = new MultipartFormDataContent();
             
             // Set the draft area parameters
-            form.Add(new StringContent("0"), "itemid");
+            // CRITICAL UPDATE: Pass the existing item ID to append files, or "0" to create a new draft area
+            string itemIdValue = existingItemId?.ToString() ?? "0";
+            form.Add(new StringContent(itemIdValue), "itemid");
             form.Add(new StringContent("user"), "component");
             form.Add(new StringContent("draft"), "filearea");
 
@@ -191,6 +198,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         {
             // Note: Moodle requires URL-encoded form data for complex plugin data payloads.
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=mod_assign_save_submission&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
 
             var values = new Dictionary<string, string>
             {
@@ -220,6 +228,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<AssignmentStatusResponse?> GetAssignmentStatusAsync(string token, int assignId)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=mod_assign_get_submission_status&assignid={assignId}&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
 
             try
             {
@@ -240,6 +249,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<QuizAccessInformation?> GetQuizAccessInfoAsync(string token, int quizId)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=mod_quiz_get_quiz_access_information&quizid={quizId}&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
             try
             {
                 HttpResponseMessage response = await _httpClient.GetAsync(url);
@@ -253,6 +263,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<List<QuizAttempt>> GetUserAttemptsAsync(string token, int quizId)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=mod_quiz_get_user_attempts&quizid={quizId}&status=all&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
             try
             {
                 HttpResponseMessage response = await _httpClient.GetAsync(url);
@@ -267,6 +278,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<QuizAttempt?> StartAttemptAsync(string token, int quizId, string password = "")
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=mod_quiz_start_attempt&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
             
             var values = new Dictionary<string, string> { { "quizid", quizId.ToString() } };
             
@@ -299,6 +311,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<string?> GetAttemptDataRawAsync(string token, int attemptId, int page)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=mod_quiz_get_attempt_data&attemptid={attemptId}&page={page}&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
             try
             {
                 HttpResponseMessage response = await _httpClient.GetAsync(url);
@@ -312,6 +325,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<bool> ProcessAttemptAsync(string token, int attemptId, Dictionary<string, string> formData, bool finishAttempt)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=mod_quiz_process_attempt&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
             
             var values = new Dictionary<string, string>
             {
@@ -341,6 +355,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<bool> TriggerCourseViewAsync(string token, int courseId)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=core_course_view_course&courseid={courseId}&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
             try
             {
                 // Moodle simply returns null or a status boolean if successful
@@ -360,6 +375,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
             // Build the URL using the 'token' parameter passed into the method
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=core_calendar_get_action_events_by_timesort" +
                          $"&moodlewsrestformat=json&timesortfrom={timesortFrom}&limitnum={limitnum}";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
 
             try
             {
@@ -382,6 +398,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<MoodleCalendarEventsResponse?> GetCalendarEventsAsync(string token)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=core_calendar_get_calendar_events&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
 
             try
             {
@@ -403,6 +420,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<MoodleConversationsResponse?> GetConversationsAsync(string token, int userid)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=core_message_get_conversations&userid={userid}&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
 
             try
             {
@@ -424,6 +442,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<MoodleMessagesResponse?> GetConversationMessagesAsync(string token, int userid, int conversationId)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=core_message_get_conversation_messages&currentuserid={userid}&convid={conversationId}&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
 
             try
             {
@@ -445,6 +464,7 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
         public async Task<bool> SendMessageAsync(string token, int conversationId, string text)
         {
             string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=core_message_send_messages_to_conversation&moodlewsrestformat=json";
+            Console.WriteLine($"[APP LOG] Moodle API URL: {url}");
 
             var values = new Dictionary<string, string>
             {
@@ -462,6 +482,29 @@ namespace HuflitNexus.Desktop.Infrastructure.Networking
             catch (Exception ex)
             {
                 Console.WriteLine($"[ERROR] MoodleRepository: Send message failed. {ex.Message}");
+                return false;
+            }
+        }
+        
+        public async Task<bool> SubmitForGradingAsync(string token, int assignmentId)
+        {
+            string url = $"{BaseApiUrl}?wstoken={token}&wsfunction=mod_assign_submit_for_grading&moodlewsrestformat=json";
+    
+            var values = new Dictionary<string, string>
+            {
+                { "assignmentid", assignmentId.ToString() },
+                { "acceptsubmissionstatement", "1" } // Required by most university Moodle instances
+            };
+
+            try
+            {
+                HttpResponseMessage response = await _httpClient.PostAsync(url, new FormUrlEncodedContent(values));
+                response.EnsureSuccessStatusCode();
+                return true;
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"[ERROR] MoodleRepository: Final submit failed. {ex.Message}");
                 return false;
             }
         }

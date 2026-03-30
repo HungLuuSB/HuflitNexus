@@ -28,6 +28,17 @@ namespace HuflitNexus.Desktop.Presentation.ViewModels
         private object? _currentPage;
         private string _userFullName = "Undefined";
         private Bitmap? _profileBitmap;
+        
+        private bool _isSettingsOpen;
+        private SettingsViewModel _settingsViewModel;
+        
+        public SettingsViewModel SettingsVM => _settingsViewModel;
+
+        public bool IsSettingsOpen
+        {
+            get => _isSettingsOpen;
+            set => SetProperty(ref _isSettingsOpen, value);
+        }
 
         /// <summary>
         /// Collection of courses bound to the UI ListBox/ItemsControl.
@@ -70,6 +81,7 @@ namespace HuflitNexus.Desktop.Presentation.ViewModels
         {
             _courseService = courseService ?? throw new ArgumentNullException(nameof(courseService));
             _userService = userService ?? throw new ArgumentNullException(nameof(userService));
+            _settingsViewModel = App.Services?.GetRequiredService<SettingsViewModel>() ?? throw new Exception("SettingsVM not found");
             
             _ = InitializeUserProfileAsync();
             Dispatcher.UIThread.Post(() => 
@@ -216,6 +228,30 @@ namespace HuflitNexus.Desktop.Presentation.ViewModels
                 await ExecuteWithLoadingAsync(() => vm.LoadAsync());
             }
         }
+        
+        public async void NavigateToPdfReader(string url, string fileName, int moduleId)
+        {
+            var vm = App.Services?.GetRequiredService<PdfReaderViewModel>();
+            if (vm != null)
+            {
+                if (CurrentPage is ViewModelBase current) _navigationStack.Push(current);
+
+                CurrentPage = vm;
+                // Now we pass all 3 arguments!
+                await vm.LoadRemotePdfAsync(url, fileName, moduleId); 
+            }
+        }
+        
+        public async void NavigateToNotebook()
+        {
+            _navigationStack.Clear(); 
+            var vm = App.Services?.GetRequiredService<NotebookViewModel>();
+            if (vm != null)
+            {
+                CurrentPage = vm;
+                await ExecuteWithLoadingAsync(() => vm.LoadAsync());
+            }
+        }
 
         #endregion
 
@@ -285,6 +321,12 @@ namespace HuflitNexus.Desktop.Presentation.ViewModels
         #endregion
 
         #region Utility Methods
+        
+        public void ToggleSettings()
+        {
+            IsSettingsOpen = !_isSettingsOpen;
+            Console.WriteLine($"[INFO] MainViewModel: Settings Overlay is now {(IsSettingsOpen ? "Open" : "Closed")}.");
+        }
 
         /// <summary>
         /// Helper method to ensure the IsLoading progress bar is correctly marshaled to the UI thread during async operations.

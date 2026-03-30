@@ -28,6 +28,9 @@ namespace HuflitNexus.Desktop.Domain.Models.Moodle
 
         [JsonPropertyName("timefinish")]
         public long TimeFinish { get; set; }
+        
+        [JsonPropertyName("timestart")]
+        public long TimeStart { get; set; }
 
         [JsonPropertyName("sumgrades")]
         public double? SumGrades { get; set; }

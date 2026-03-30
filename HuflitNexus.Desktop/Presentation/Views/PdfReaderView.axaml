@@ -1,0 +1,39 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:HuflitNexus.Desktop.Presentation.ViewModels"
+             x:Class="HuflitNexus.Desktop.Presentation.Views.PdfReaderView"
+             x:DataType="vm:PdfReaderViewModel">
+
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Background="{DynamicResource SidebarBackground}" Padding="20,15" BoxShadow="{DynamicResource CardShadow}">
+            <Grid ColumnDefinitions="Auto, *, Auto">
+                <Button Grid.Column="0" Command="{Binding CloseReader}" Content="← Close" Classes="LinkButton"/>
+                
+                <TextBlock Grid.Column="1" Text="{Binding DocumentTitle}" 
+                           FontWeight="Heavy" FontSize="14" Foreground="{DynamicResource TextPrimary}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           MaxWidth="500" TextTrimming="CharacterEllipsis"/>
+                
+                <Button Grid.Column="2" Command="{Binding DownloadFileAsync}" Content="Download" Classes="PrimaryButton" Padding="15,8"/>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Background="{DynamicResource AppBackground}">
+            <ItemsControl ItemsSource="{Binding Pages}" Margin="0,30">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BoxShadow="0 10 30 0 #30000000" 
+                                CornerRadius="4"
+                                Background="White"
+                                Margin="40,0,40,20"
+                                HorizontalAlignment="Center"> 
+                            
+                            <Image Source="{Binding}" Stretch="Uniform" MinHeight="800"/>
+                            
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

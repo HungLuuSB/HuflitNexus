@@ -50,9 +50,10 @@ namespace HuflitNexus.Desktop.Domain.Interfaces
         /// </summary>
         /// <param name="token">The authenticated user's Moodle token.</param>
         /// <param name="filePath">The absolute local path to the file.</param>
+        /// <param name="existingItemId">An optional draft item ID to append files to an existing draft area. Defaults to null.</param>
         /// <returns>The FileUploadResponse containing the draft itemid.</returns>
         /// <exception cref="FileNotFoundException">Thrown if the specified file does not exist.</exception>
-        Task<FileUploadResponse?> UploadDraftFileAsync(string token, string filePath);
+        Task<FileUploadResponse?> UploadDraftFileAsync(string token, string filePath, int? existingItemId = null);
 
         /// <summary>
         /// Submits the assignment using the uploaded draft item identifier.
@@ -164,5 +165,10 @@ namespace HuflitNexus.Desktop.Domain.Interfaces
         /// <param name="text">The text of the message.</param>
         /// <returns>A boolean indicating success or failure.</returns>
         Task<bool> SendMessageAsync(string token, int conversationId, string text);
+        
+        /// <summary>
+        /// Finalizes a draft submission, locking it for grading.
+        /// </summary>
+        Task<bool> SubmitForGradingAsync(string token, int assignmentId);
     }
 }

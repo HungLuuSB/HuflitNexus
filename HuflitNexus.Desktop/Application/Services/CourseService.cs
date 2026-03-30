@@ -125,18 +125,17 @@ namespace HuflitNexus.Desktop.Application.Services
         }
         
         /// <summary>
-        /// Uploads a draft file to Moodle for assignment submission.
+        /// Uploads a draft file to Moodle for assignment submission. 
+        /// If adding multiple files to the same submission, pass the existing draft ItemId.
         /// </summary>
-        /// <param name="filePath">The path of the file to upload.</param>
-        /// <returns>A file upload response.</returns>
-        public async Task<FileUploadResponse?> UploadDraftFileAsync(string filePath)
+        public async Task<FileUploadResponse?> UploadDraftFileAsync(string filePath, int? existingItemId = null)
         {
             string token = await GetSavedTokenAsync();
-            if (string.IsNullOrEmpty(token)) 
-            {
-                return null;
-            }
-            return await _moodleRepository.UploadDraftFileAsync(token, filePath);
+            if (string.IsNullOrEmpty(token)) return null;
+    
+            // NOTE: You will need to update your _moodleRepository.UploadDraftFileAsync 
+            // to accept and pass the 'itemid' parameter to Moodle's core_files_upload WS if existingItemId has a value.
+            return await _moodleRepository.UploadDraftFileAsync(token, filePath, existingItemId);
         }
 
         /// <summary>
@@ -263,6 +262,22 @@ namespace HuflitNexus.Desktop.Application.Services
             }
             return await _moodleRepository.TriggerCourseViewAsync(token, courseId);
         }
+
+        /// <summary>
+        /// Retrieves calendar events and deadlines from Moodle within a specific time range.
+        /// </summary>
+        /// <param name="timesortFrom">The start time sort unix timestamp.</param>
+        /// <param name="limitnum">The maximum number of items.</param>
+        /// <returns>The moodle calendar response.</returns>
+        public async Task<MoodleCalendarResponse?> GetActionEventsByTimesortAsync(long timesortFrom, int limitnum = 50)
+        {
+            string token = await GetSavedTokenAsync();
+            if (string.IsNullOrEmpty(token))
+            {
+                return null;
+            }
+            return await _moodleRepository.GetActionEventsByTimesortAsync(token, timesortFrom, limitnum);
+        }
         
         /// <summary>
         /// Fetches all upcoming deadlines from the Moodle calendar.
@@ -285,6 +300,13 @@ namespace HuflitNexus.Desktop.Application.Services
                 CourseName = e.CourseId.ToString(), // Or map to a real name if needed
                 EventType = e.ModuleName
             });
+        }
+        
+        public async Task<bool> SubmitAssignmentForGradingAsync(int assignmentId)
+        {
+            string token = await GetSavedTokenAsync();
+            if (string.IsNullOrEmpty(token)) return false;
+            return await _moodleRepository.SubmitForGradingAsync(token, assignmentId);
         }
     }
 }

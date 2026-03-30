@@ -77,25 +77,41 @@ namespace HuflitNexus.Desktop.Presentation.ViewModels
         {
             if (module == null) return;
 
-            Console.WriteLine($"[INFO] CourseDetailViewModel: Routing {module.ModuleName} to native renderer.");
-
             if (App.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime desktop)
             {
                 if (desktop.MainWindow?.DataContext is MainViewModel mainViewModel)
                 {
-                    // THE ROUTING BRANCH:
+                    // 1. Handle Assignments
                     if (module.ModuleName.Equals("assign", StringComparison.OrdinalIgnoreCase))
                     {
                         mainViewModel.NavigateToAssignmentDetail(module);
                     }
+                    // 2. Handle Quizzes
                     else if (module.ModuleName.Equals("quiz", StringComparison.OrdinalIgnoreCase))
                     {
-                        // NEW: Route quizzes to the Quiz Dashboard
                         mainViewModel.NavigateToQuizDetail(module); 
+                    }
+                    // 3. Handle Resources (Lecture slides, PDFs, etc.)
+                    else if (module.ModuleName.Equals("resource", StringComparison.OrdinalIgnoreCase))
+                    {
+                        var file = module.Contents?.FirstOrDefault();
+                
+                        // If it's a PDF, intercept and use our internal reader
+                        if (file != null && file.FileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+                        {
+                            Console.WriteLine($"[INFO] Routing Resource PDF to Native Viewer: {file.FileName}");
+                            // Pass module.Id as the 3rd parameter!
+                            mainViewModel.NavigateToPdfReader(file.FileUrl, file.FileName, module.Id); 
+                        }
+                        else
+                        {
+                            // If it's a Powerpoint, Word doc, or Folder, use the standard detail view
+                            mainViewModel.NavigateToModuleDetail(module, this.Course);
+                        }
                     }
                     else
                     {
-                        // Fallback: Treat everything else as a standard file/resource
+                        // Fallback for everything else
                         mainViewModel.NavigateToModuleDetail(module, this.Course);
                     }
                 }

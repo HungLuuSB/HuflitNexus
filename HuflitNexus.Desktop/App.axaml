@@ -1,0 +1,227 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="HuflitNexus.Desktop.App"
+             RequestedThemeVariant="Light">
+
+    <Application.Styles>
+        <FluentTheme />
+        <Style Selector="Grid.SettingsOverlay">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Grid.SettingsOverlay[IsVisible=False]">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+
+        <Style Selector="Grid.SettingsOverlay[IsVisible=True]">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+
+        <Style Selector="Button:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{Binding $parent[Button].Foreground}" />
+        </Style>
+        <Style Selector="Button:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <Style Selector="Button.PrimaryButton, Button.WarningButton">
+            <Setter Property="Margin" Value="12" />
+            <Setter Property="ClipToBounds" Value="False" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border Name="PART_OuterBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Padding="{TemplateBinding Padding}"
+                            RenderTransformOrigin="50%,50%"
+                            BoxShadow="0 0 0 0 #00000000">
+                        <Border.Transitions>
+                            <Transitions>
+                                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.3"
+                                                               Easing="QuarticEaseOut" />
+                                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.3" Easing="QuarticEaseOut" />
+                                <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                            </Transitions>
+                        </Border.Transitions>
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Content="{TemplateBinding Content}"
+                                          HorizontalContentAlignment="Center"
+                                          VerticalContentAlignment="Center"
+                                          Background="Transparent" />
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.PrimaryButton">
+            <Setter Property="Background" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="28,14" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Button.PrimaryButton:pointerover /template/ Border#PART_OuterBorder">
+            <Setter Property="RenderTransform" Value="scale(1.1)" />
+            <Setter Property="BoxShadow" Value="0 8 24 0 #404318FF" />
+        </Style>
+
+        <Style Selector="Button.WarningButton">
+            <Setter Property="Background" Value="#FF9800" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Padding" Value="28,14" />
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="FontWeight" Value="Bold" />
+        </Style>
+        <Style Selector="Button.WarningButton:pointerover /template/ Border#PART_OuterBorder">
+            <Setter Property="RenderTransform" Value="scale(1.1)" />
+            <Setter Property="BoxShadow" Value="0 8 24 0 #40FF9800" />
+        </Style>
+
+        <Style
+            Selector="Button.PrimaryButton:disabled /template/ Border#PART_OuterBorder, 
+                     Button.WarningButton:disabled /template/ Border#PART_OuterBorder">
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+        <Style
+            Selector="Button.PrimaryButton:disabled /template/ ContentPresenter#PART_ContentPresenter, 
+                     Button.WarningButton:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <Style Selector="Border.CourseCard, Border.SettingsCard">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" />
+                    <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+            <Setter Property="BoxShadow" Value="{DynamicResource CardShadow}" />
+        </Style>
+        <Style Selector="Button.GhostButton:pointerover > Border.CourseCard, Border.CourseCard:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.02)" />
+            <Setter Property="BoxShadow" Value="0 15 30 0 #25000000" />
+        </Style>
+
+        <Style Selector="Border.EventCard">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+                    <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+            <Setter Property="RenderTransform" Value="scale(1.0)" />
+        </Style>
+        <Style Selector="Button:pointerover > Border.EventCard, Border.EventCard:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.01)" />
+            <Setter Property="BoxShadow" Value="0 8 15 0 #15000000" />
+        </Style>
+
+        <Style Selector="Button.LinkButton">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}" />
+            <Setter Property="Padding" Value="0,0,0,5" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Foreground" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+        <Style Selector="Button.LinkButton:pointerover /template/ ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}" />
+        </Style>
+
+        <Style Selector="Button.SecondaryButton">
+            <Setter Property="Background" Value="#150055FF" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="Padding" Value="16,8" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.SecondaryButton:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#250055FF" />
+        </Style>
+
+        <Style Selector="Button.IconButton">
+            <Setter Property="Background" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="Width" Value="36" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.IconButton:pointerover">
+            <Setter Property="RenderTransform" Value="scale(1.05)" />
+            <Setter Property="Background" Value="{DynamicResource PrimaryBrand}" />
+        </Style>
+
+        <Style Selector="TextBox.Clean">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="TextBox.Clean:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="TextBox.Clean:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+
+        <Style Selector="ListBox.VaultList ListBoxItem">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Margin" Value="0" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+        </Style>
+        <Style Selector="ListBox.VaultList ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="ListBox.VaultList ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+
+        <Style Selector="ListBox.VaultList ListBoxItem Border.NoteCard">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.15" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="ListBox.VaultList ListBoxItem:pointerover Border.NoteCard">
+            <Setter Property="RenderTransform" Value="translateX(4px)" />
+        </Style>
+        <Style Selector="ListBox.VaultList ListBoxItem:selected Border.NoteCard">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryAccent}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="BoxShadow" Value="0 4 15 0 #200055FF" />
+        </Style>
+    </Application.Styles>
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceInclude Source="avares://HuflitNexus.Desktop/Themes/Brand.axaml" />
+                <ResourceInclude Source="avares://HuflitNexus.Desktop/Styles/Icons.axaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

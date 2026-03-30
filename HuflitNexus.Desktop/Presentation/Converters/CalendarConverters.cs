@@ -43,5 +43,15 @@ namespace HuflitNexus.Desktop.Presentation.Converters
         public static readonly IValueConverter MonthOpacity =
             new FuncValueConverter<bool, double>(isCurrentMonth => 
                 isCurrentMonth ? 1.0 : 0.3);
+
+        /// <summary>
+        /// Converts a Unix timestamp to a boolean indicating if the event is overdue.
+        /// </summary>
+        public static readonly IValueConverter IsOverdueConverter =
+            new FuncValueConverter<long, bool>(timesort =>
+            {
+                DateTimeOffset eventDateTime = DateTimeOffset.FromUnixTimeSeconds(timesort);
+                return eventDateTime < DateTimeOffset.Now;
+            });
     }
 }
